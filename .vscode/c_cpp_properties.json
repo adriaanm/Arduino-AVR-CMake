@@ -4,6 +4,7 @@
             "name": "avr",
             "includePath": [
                 "${workspaceFolder}/**",
+                "${workspaceFolder}/../ArduinoCore-avr/cores/arduino/**",
                 "/opt/homebrew/Cellar/avr-gcc@9/9.3.0_3/avr/include/**"
             ],
             "defines": [

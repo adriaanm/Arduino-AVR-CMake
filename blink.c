@@ -1,20 +1,26 @@
-#include <avr/io.h>
-#include <util/delay.h>
- 
-#define BLINK_DELAY_MS 1000
- 
-int main (void)
+#include <Arduino.h>
+
+void setup() {
+    delay(2000);
+    pinMode(0, OUTPUT);
+}
+
+void loop()
 {
- /* set pin 5 of PORTB for output*/
- DDRB |= _BV(PB0);
- 
- while(1) {
-  /* set pin 5 high to turn led on */
-  PORTB |= _BV(PB0);
-  _delay_ms(BLINK_DELAY_MS);
- 
-  /* set pin 5 low to turn led off */
-  PORTB &= ~_BV(PB0);
-  _delay_ms(BLINK_DELAY_MS);
- }
+    int step = 0;
+
+    while (step <= 102)
+    {
+        int lightLevel = 0;
+        if (step <= 51) lightLevel = step * 5 ;
+        else lightLevel = 255 - (step-51) * 5;
+
+        analogWrite(0, lightLevel);
+        delay(20);
+
+        step++;
+    }
+
+    delay(500);
+
 }
